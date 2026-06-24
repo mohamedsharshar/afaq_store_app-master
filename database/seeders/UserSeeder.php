@@ -19,6 +19,28 @@ class UserSeeder extends Seeder
             'type' => 'admin',
             'name' => 'Admin User',
             'role_id' => 1,
+            'status' => 'active',
+            'is_active' => true,
+        ]);
+
+        User::create([
+            'email' => 'user@user.com',
+            'password' => bcrypt('password'),
+            'type' => 'user',
+            'name' => 'Test User',
+            'role_id' => 2,
+            'status' => 'active',
+            'is_active' => true,
+        ]);
+
+        User::create([
+            'email' => 'preparer@preparer.com',
+            'password' => bcrypt('password'),
+            'type' => 'preparer',
+            'name' => 'Test Preparer',
+            'role_id' => 3,
+            'status' => 'active',
+            'is_active' => true,
         ]);
     }
 }
