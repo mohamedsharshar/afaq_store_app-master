@@ -101,7 +101,7 @@ class NotifcationMessagesResource extends Resource
                 Tables\Actions\EditAction::make(),
 
                 Action::make('toggle_status')
-                    ->label(fn($record) => $record->is_active == 'N' ? 'Deactivate' : 'Activate')
+                    ->label(fn($record) => $record->is_active == 'N' ? 'Activate' : 'Deactivate')
                     ->color(fn($record) => $record->is_active == 'Y' ? 'danger' : 'success')
                     ->action(function ($record) {
                         $record->is_active = $record->is_active === 'Y' ? 'N' : 'Y';

@@ -51,7 +51,6 @@ class ProductResource extends Resource
                 TranslatableTabs::make()
                     ->localeTabSchema(fn(TranslatableTab $tab) => [
                         Forms\Components\TextInput::make('ord')
-                            ->label(__('ms_lang.order'))
                             ->required()
                             ->numeric()
                             ->default(Product::max('ord') + 1)
@@ -60,7 +59,6 @@ class ProductResource extends Resource
                             ->required()
                             ->label(__('ms_lang.Type')),
                         Forms\Components\Select::make('category_id')
-                            ->label(__('ms_lang.Category'))
                             ->relationship('category', 'name')
                             ->options(Category::where('is_active', 1)->whereNotNull('parent_id')->get()->pluck('translation.name', 'id'))
                             ->default(null)
@@ -76,7 +74,6 @@ class ProductResource extends Resource
                             ->required($tab->isMainLocale())
                             ->label(__('ms_lang.Description')),
                         SpatieMediaLibraryFileUpload::make('product_image')
-                            ->label(__('ms_lang.images'))
                             ->image()
                             ->collection('product_image')
                             ->label(__('ms_lang.Product image')),
@@ -86,7 +83,6 @@ class ProductResource extends Resource
                             ->default(true),
 
                         Forms\Components\TextInput::make('barcode')
-                            ->label(__('ms_lang.barcode'))
                             ->maxLength(255)
                             ->integer()
                             ->default(null)
@@ -97,12 +93,10 @@ class ProductResource extends Resource
                             ->maxLength(255)
                             ->default(null),
                         Forms\Components\TextInput::make('brand')
-                            ->label(__('ms_lang.brand'))
                             ->maxLength(255)
                             ->default(null)
                             ->label(__('ms_lang.Brand')),
                         Forms\Components\TextInput::make('unit')
-                            ->label(__('ms_lang.unit'))
                             ->maxLength(255)
                             ->default(null)
                             ->label(__('ms_lang.Unit')),
@@ -124,16 +118,12 @@ class ProductResource extends Resource
                             ->label(__('ms_lang.Expiry Date'))
                             ->columnSpanFull(),
                         SpatieMediaLibraryFileUpload::make('product_images')
-                            ->label(__('ms_lang.images'))
                             ->image()
                             ->columnSpanFull()
                             ->multiple()
                             ->collection('product_images')
                             ->label(__('ms_lang.Product Images')),
-                        Forms\Components\Toggle::make('is_active')
-                            ->label(__('ms_lang.is_active'))
-                            ->required()
-                            ->default(true),
+
                     ])
                     ->activeTab(array_search(App::getLocale(), config('translatable.locales')) + 1)
                     ->columnSpanFull()

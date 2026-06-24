@@ -33,7 +33,7 @@ if (!function_exists('getChildCategories')) {
         }
 
         if ($activeOnly) {
-            $query->where('status', Category::STATUS_ACTIVE);
+            $query->where('is_active', Category::STATUS_ACTIVE);
         }
 
         return $query->get();
@@ -44,7 +44,6 @@ if (!function_exists('getChildCategories')) {
 function ms_setting()
 {
 
-    $locale = app()->getLocale();
     $setting = SettingMs::with('translations')->first();
     return $setting;
 }
@@ -143,10 +142,6 @@ function sendMessage_onesignal_2app($type = '1', $title = 'MSO', $message = 'MSO
     curl_setopt($ch, CURLOPT_POSTFIELDS, $fields);
     curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, FALSE);
     $response = curl_exec($ch);
-    curl_close($ch);
-    return $response;
-
-    curl_exec($ch);
     curl_close($ch);
     return $response;
 }

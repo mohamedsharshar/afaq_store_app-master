@@ -10,7 +10,6 @@ use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
-use Nette\Utils\ImageColor;
 
 class OrderDetailsRelationManager extends RelationManager
 {

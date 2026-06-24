@@ -113,7 +113,7 @@ class AuthController extends Controller
                 'token_type' => 'Bearer',
             ], __('ms_lang.Logged in successfully'));
         } catch (\Throwable $e) {
-            return $this->error((object) [],$e->getMessage(), 500);
+            return $this->error((object) [], 'An error occurred during login', 500);
         }
     }
     //-------------------------------------------------------------------
@@ -210,7 +210,7 @@ class AuthController extends Controller
         } catch (\Illuminate\Validation\ValidationException $ve) {
             return $this->error($ve->errors(), __('ms_lang.Validation Failed'), 200);
         } catch (\Throwable $e) {
-            return $this->error((object) [], $e, 500);
+            return $this->error((object) [], $e->getMessage(), 500);
         }
     }
     //---------------------------------------------------------------------

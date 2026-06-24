@@ -10,13 +10,8 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Notifications\Notifiable;
-use Spatie\Permission\Traits\HasRoles;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
-use Spatie\Permission\Traits\HasPermissions;
-use Spatie\Translatable\HasTranslations;
-use Astrotomic\Translatable\Contracts\Translatable as TranslatableContract;
-use Astrotomic\Translatable\Translatable;
 
 
 class User extends Authenticatable implements FilamentUser, HasMedia
@@ -55,6 +50,8 @@ class User extends Authenticatable implements FilamentUser, HasMedia
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'details' => 'object',
+            'documents' => 'array',
         ];
     }
 
@@ -91,16 +88,13 @@ class User extends Authenticatable implements FilamentUser, HasMedia
         return $this->belongsToMany(Product::class, 'favorites', 'user_id', 'product_id');
     }
 
-    protected $casts = [
-        'details' => 'object',
-        'documents' => 'array',
-    ];
 
 
 
 
 
-    public function canAccessPanel($panel): bool
+
+    public function canAccessPanel(Panel $panel): bool
     {
         return in_array($this->role_id, [
             self::ADMIN,
