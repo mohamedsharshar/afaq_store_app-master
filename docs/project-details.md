@@ -35,11 +35,11 @@
 
 المشروع يعتمد على حقل `role_id` في جدول `users` لتحديد دور المستخدم:
 
-| الدور | `role_id` | `type` | الوصف | الصلاحيات |
-|------|-----------|--------|-------|----------|
-| 🔴 **Admin** (مدير النظام) | `1` | `admin` | المدير الرئيسي | وصول كامل لكل شيء + لوحة تحكم Filament |
-| 🟢 **User** (مستخدم عادي) | `2` | `user` | العميل/المشتري | التسوق، الطلبات، المفضلة، العناوين، الملف الشخصي |
-| 🟡 **Preparer** (محضّر الطلبات) | `3` | `preparer` | موظف تجهيز | استلام الطلبات، تجهيزها، اقتراح بدائل للمنتجات |
+| الدور                                       | `role_id` | `type`     | الوصف                  | الصلاحيات                                                                          |
+| ------------------------------------------------ | ----------- | ------------ | --------------------------- | ------------------------------------------------------------------------------------------- |
+| 🔴**Admin** (مدير النظام)        | `1`       | `admin`    | المدير الرئيسي | وصول كامل لكل شيء + لوحة تحكم Filament                                |
+| 🟢**User** (مستخدم عادي)         | `2`       | `user`     | العميل/المشتري | التسوق، الطلبات، المفضلة، العناوين، الملف الشخصي |
+| 🟡**Preparer** (محضّر الطلبات) | `3`       | `preparer` | موظف تجهيز         | استلام الطلبات، تجهيزها، اقتراح بدائل للمنتجات     |
 
 ### كيف يتم تحديد الأدوار؟
 
@@ -99,6 +99,7 @@ public function canAccessPanel($panel): bool
 ## 🖥️ الوصول إلى لوحة تحكم الأدمن
 
 ### الرابط
+
 ```
 http://localhost:8000/admin
 ```
@@ -117,26 +118,26 @@ http://localhost:8000/admin
 
 بعد تسجيل الدخول، ستجد في القائمة الجانبية:
 
-| القسم | الوظيفة |
-|-------|---------|
-| **Dashboard** | لوحة البيانات الرئيسية |
-| **Products** | إدارة المنتجات (إضافة، تعديل، حذف) |
-| **Categories** | إدارة الأقسام والأقسام الفرعية |
-| **Orders** | إدارة الطلبات وتتبع حالاتها |
-| **Customers** | إدارة العملاء المسجلين |
-| **Users** | إدارة المستخدمين والأدوار |
-| **Coupons** | إنشاء وإدارة كوبونات الخصم |
-| **Sales** | إنشاء وإدارة العروض والتخفيضات |
-| **Weekly Discounts** | الخصومات الأسبوعية |
-| **Blog** | إدارة المدونة والمقالات |
-| **Advertising / Sliders** | إدارة الإعلانات والسلايدرات |
-| **Booking** | إدارة الحجوزات |
-| **Chat Rooms** | إدارة غرف الدردشة |
-| **Contact Us** | عرض رسائل اتصل بنا |
-| **Notifications** | إدارة الإشعارات |
-| **Settings** | إعدادات الموقع العامة |
-| **Social Media** | روابط التواصل الاجتماعي |
-| **Static Pages** | الصفحات الثابتة (من نحن، سياسة الإرجاع، الخ) |
+| القسم                      | الوظيفة                                                                   |
+| ------------------------------- | -------------------------------------------------------------------------------- |
+| **Dashboard**             | لوحة البيانات الرئيسية                                       |
+| **Products**              | إدارة المنتجات (إضافة، تعديل، حذف)                   |
+| **Categories**            | إدارة الأقسام والأقسام الفرعية                        |
+| **Orders**                | إدارة الطلبات وتتبع حالاتها                              |
+| **Customers**             | إدارة العملاء المسجلين                                       |
+| **Users**                 | إدارة المستخدمين والأدوار                                 |
+| **Coupons**               | إنشاء وإدارة كوبونات الخصم                                |
+| **Sales**                 | إنشاء وإدارة العروض والتخفيضات                        |
+| **Weekly Discounts**      | الخصومات الأسبوعية                                              |
+| **Blog**                  | إدارة المدونة والمقالات                                     |
+| **Advertising / Sliders** | إدارة الإعلانات والسلايدرات                             |
+| **Booking**               | إدارة الحجوزات                                                      |
+| **Chat Rooms**            | إدارة غرف الدردشة                                                 |
+| **Contact Us**            | عرض رسائل اتصل بنا                                                |
+| **Notifications**         | إدارة الإشعارات                                                    |
+| **Settings**              | إعدادات الموقع العامة                                         |
+| **Social Media**          | روابط التواصل الاجتماعي                                     |
+| **Static Pages**          | الصفحات الثابتة (من نحن، سياسة الإرجاع، الخ) |
 
 ### نظام الصلاحيات في لوحة التحكم
 
@@ -159,40 +160,41 @@ php artisan shield:super-admin --user=1
 
 ### الروابط الرئيسية
 
-| الرابط | الوصف |
-|--------|-------|
-| `http://localhost:8000/` | الصفحة الرئيسية |
-| `http://localhost:8000/login` | تسجيل الدخول |
-| `http://localhost:8000/register` | التسجيل |
-| `http://localhost:8000/products` | صفحة المنتجات |
-| `http://localhost:8000/categories` | الأقسام |
-| `http://localhost:8000/sales` | العروض والتخفيضات |
-| `http://localhost:8000/blogs` | المدونة |
-| `http://localhost:8000/about-us` | من نحن |
-| `http://localhost:8000/contact-us` | اتصل بنا |
-| `http://localhost:8000/return-policy` | سياسة الإرجاع |
-| `http://localhost:8000/carts` | سلة التسوق |
-| `http://localhost:8000/lang/ar` | تبديل للعربية |
-| `http://localhost:8000/lang/en` | تبديل للإنجليزية |
+| الرابط                            | الوصف                        |
+| --------------------------------------- | --------------------------------- |
+| `http://localhost:8000/`              | الصفحة الرئيسية     |
+| `http://localhost:8000/login`         | تسجيل الدخول           |
+| `http://localhost:8000/register`      | التسجيل                    |
+| `http://localhost:8000/products`      | صفحة المنتجات         |
+| `http://localhost:8000/categories`    | الأقسام                    |
+| `http://localhost:8000/sales`         | العروض والتخفيضات |
+| `http://localhost:8000/blogs`         | المدونة                    |
+| `http://localhost:8000/about-us`      | من نحن                       |
+| `http://localhost:8000/contact-us`    | اتصل بنا                   |
+| `http://localhost:8000/return-policy` | سياسة الإرجاع         |
+| `http://localhost:8000/carts`         | سلة التسوق               |
+| `http://localhost:8000/lang/ar`       | تبديل للعربية         |
+| `http://localhost:8000/lang/en`       | تبديل للإنجليزية   |
 
 ### صفحات المستخدم (تحتاج تسجيل دخول)
 
-| الرابط | الوصف |
-|--------|-------|
-| `http://localhost:8000/user/dashbaord` | لوحة تحكم المستخدم |
-| `http://localhost:8000/user/profile` | الملف الشخصي |
+| الرابط                                | الوصف                         |
+| ------------------------------------------- | ---------------------------------- |
+| `http://localhost:8000/user/dashbaord`    | لوحة تحكم المستخدم |
+| `http://localhost:8000/user/profile`      | الملف الشخصي            |
 | `http://localhost:8000/user/profile/edit` | تعديل الملف الشخصي |
-| `http://localhost:8000/user/orders` | طلباتي |
-| `http://localhost:8000/user/wishlist` | المفضلة |
-| `http://localhost:8000/user/addresses` | عناويني |
-| `http://localhost:8000/user/add_address` | إضافة عنوان |
-| `http://localhost:8000/logout` | تسجيل الخروج |
+| `http://localhost:8000/user/orders`       | طلباتي                       |
+| `http://localhost:8000/user/wishlist`     | المفضلة                     |
+| `http://localhost:8000/user/addresses`    | عناويني                     |
+| `http://localhost:8000/user/add_address`  | إضافة عنوان              |
+| `http://localhost:8000/logout`            | تسجيل الخروج            |
 
 ---
 
 ## 📡 الوصول إلى الـ API
 
 ### Base URL
+
 ```
 http://localhost:8000/api/v1
 ```
@@ -202,6 +204,7 @@ http://localhost:8000/api/v1
 الـ API يستخدم **Laravel Passport** (OAuth2 Bearer Token):
 
 #### 1. تسجيل حساب جديد
+
 ```bash
 curl -X POST http://localhost:8000/api/v1/auth/register \
   -H "Content-Type: application/json" \
@@ -214,6 +217,7 @@ curl -X POST http://localhost:8000/api/v1/auth/register \
 ```
 
 #### 2. تسجيل الدخول والحصول على Token
+
 ```bash
 curl -X POST http://localhost:8000/api/v1/auth/login \
   -H "Content-Type: application/json" \
@@ -224,6 +228,7 @@ curl -X POST http://localhost:8000/api/v1/auth/login \
 ```
 
 **الاستجابة ستحتوي على:**
+
 ```json
 {
   "token": "eyJ0eXAiOiJKV1Qi...",
@@ -232,6 +237,7 @@ curl -X POST http://localhost:8000/api/v1/auth/login \
 ```
 
 #### 3. استخدام الـ Token في الطلبات المحمية
+
 ```bash
 curl -X GET http://localhost:8000/api/v1/auth/profile \
   -H "Authorization: Bearer YOUR_TOKEN_HERE" \
@@ -296,11 +302,11 @@ POST /api/v1/orders/{type}/{id}                  # إجراء على طلب
 
 المشروع يستخدم 3 guards مختلفة للمصادقة:
 
-| Guard | Driver | الاستخدام |
-|-------|--------|----------|
-| `web` | Session | لوحة تحكم Filament (الأدمن) |
-| `site` | Session | الموقع العام (التسوق) |
-| `api` | Passport | REST API (التطبيقات المحمولة) |
+| Guard    | Driver   | الاستخدام                             |
+| -------- | -------- | ---------------------------------------------- |
+| `web`  | Session  | لوحة تحكم Filament (الأدمن)      |
+| `site` | Session  | الموقع العام (التسوق)         |
+| `api`  | Passport | REST API (التطبيقات المحمولة) |
 
 ### كيف يعمل الفصل بين Guards؟
 
@@ -313,12 +319,14 @@ POST /api/v1/orders/{type}/{id}                  # إجراء على طلب
 ## 📦 تفاصيل الموديولات
 
 ### 1. Admin Module (لوحة التحكم)
+
 - **المسار**: `Modules/Admin/`
 - **التقنية**: Filament 3 + Filament Shield
 - **الريسورسات**: 20 ريسورس لإدارة كل أجزاء المتجر
 - **الوصول**: `/admin` (يحتاج حساب أدمن)
 
 ### 2. API Module (واجهة التطبيقات)
+
 - **المسار**: `Modules/Api/`
 - **التقنية**: Laravel Passport + REST Controllers
 - **الكونترولرات**: 12 كونترولر
@@ -326,6 +334,7 @@ POST /api/v1/orders/{type}/{id}                  # إجراء على طلب
 - **المصادقة**: OAuth2 عبر Passport
 
 ### 3. Site Module (الموقع العام)
+
 - **المسار**: `Modules/Site/`
 - **التقنية**: Livewire + Blade + Controllers
 - **الكونترولرات**: 7 كونترولر
@@ -354,6 +363,7 @@ php artisan shield:super-admin --user=1
 ### أنواع الصلاحيات لكل ريسورس
 
 لكل ريسورس في Filament يتم إنشاء الصلاحيات التالية:
+
 - `view_any_[resource]` - عرض القائمة
 - `view_[resource]` - عرض التفاصيل
 - `create_[resource]` - إنشاء
@@ -371,22 +381,23 @@ php artisan shield:super-admin --user=1
 ## 🌱 إدارة البيانات التجريبية (Seeders)
 
 ### تشغيل جميع الـ Seeders
+
 ```bash
 php artisan db:seed
 ```
 
 ### الـ Seeders المتوفرة
 
-| الـ Seeder | الوصف | الترتيب |
-|-----------|-------|---------|
-| `UserSeeder` | إنشاء حساب الأدمن الافتراضي | 1 |
-| `SocialMediaSeeder` | روابط التواصل الاجتماعي | 2 |
-| `SettingMsSeeder` | إعدادات الموقع | 3 |
-| `StaticPageSeeder` | الصفحات الثابتة | 4 |
-| `CategoriesSeeder` | الأقسام والأقسام الفرعية | 5 |
-| `ProductsSeeder` | المنتجات التجريبية | 6 |
-| `CouponsSeeder` | كوبونات الخصم | 7 |
-| `SaleSeeder` | العروض والتخفيضات | 8 |
+| الـ Seeder         | الوصف                                          | الترتيب |
+| --------------------- | --------------------------------------------------- | -------------- |
+| `UserSeeder`        | إنشاء حساب الأدمن الافتراضي | 1              |
+| `SocialMediaSeeder` | روابط التواصل الاجتماعي        | 2              |
+| `SettingMsSeeder`   | إعدادات الموقع                         | 3              |
+| `StaticPageSeeder`  | الصفحات الثابتة                       | 4              |
+| `CategoriesSeeder`  | الأقسام والأقسام الفرعية      | 5              |
+| `ProductsSeeder`    | المنتجات التجريبية                 | 6              |
+| `CouponsSeeder`     | كوبونات الخصم                           | 7              |
+| `SaleSeeder`        | العروض والتخفيضات                   | 8              |
 
 ### Seeders إضافية (غير مشمولة في DatabaseSeeder)
 
@@ -413,12 +424,15 @@ php artisan db:seed --class=WhyWeBestSeeder
 ### 1. إعداد قاعدة البيانات
 
 **SQLite (افتراضي)**:
+
 ```env
 DB_CONNECTION=sqlite
 ```
+
 الملف: `database/database.sqlite`
 
 **MySQL (بديل)**:
+
 ```env
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
@@ -438,6 +452,7 @@ php artisan passport:keys
 ### 3. إعداد OneSignal (اختياري)
 
 في ملف `config/onesignal.php`:
+
 ```php
 return [
     'appId' => env('ONESIGNAL_APP_ID'),
@@ -520,6 +535,7 @@ php artisan route:list
 ## 📞 الدعم
 
 لأي استفسارات أو مشاكل:
+
 1. افتح Issue في GitHub
 2. راجع التوثيق في مجلد `docs/`
 3. تفقد الـ Logs في `storage/logs/laravel.log`
